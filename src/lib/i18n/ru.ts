@@ -1,0 +1,33 @@
+export const ru = {
+  appName: "Стратегия жизни",
+  tagline: "Каждый день — ближе к тому, ради чего живёшь",
+  nav: {
+    dashboard: "Главная",
+    day: "День",
+    tasks: "Матрица",
+    week: "Неделя",
+    review: "Обзоры",
+    goals: "Цели",
+    habits: "Привычки",
+    spirit: "Духовность",
+    health: "Здоровье",
+    projects: "Проекты",
+    finance: "Финансы",
+    ideas: "Идеи",
+    settings: "Настройки",
+    setup: "Мастер настройки",
+  },
+  common: {
+    save: "Сохранить",
+    cancel: "Отмена",
+    delete: "Удалить",
+    edit: "Изменить",
+    add: "Добавить",
+    close: "Закрыть",
+    confirmDelete: "Удалить без возможности восстановления?",
+    yes: "Да",
+    no: "Нет",
+    empty: "Пока пусто",
+  },
+} as const;
+export type Dict = typeof ru;
