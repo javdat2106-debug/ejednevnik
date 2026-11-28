@@ -209,7 +209,7 @@ export function TaskEditor({ task, onClose }: { task: Task; onClose: () => void 
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
         <Field label="Цель">
-          <Select value={t.goalId} onChange={(e) => set("goalId", e.target.value)}>
+          <Select aria-label="Цель задачи" value={t.goalId} onChange={(e) => set("goalId", e.target.value)}>
             <option value="">— без цели —</option>
             {d.goals.map((g) => (
               <option key={g.id} value={g.id}>
@@ -219,7 +219,11 @@ export function TaskEditor({ task, onClose }: { task: Task; onClose: () => void 
           </Select>
         </Field>
         <Field label="Проект">
-          <Select value={t.projectId} onChange={(e) => set("projectId", e.target.value)}>
+          <Select
+            aria-label="Проект задачи"
+            value={t.projectId}
+            onChange={(e) => set("projectId", e.target.value)}
+          >
             <option value="">— без проекта —</option>
             {d.projects.map((p) => (
               <option key={p.id} value={p.id}>

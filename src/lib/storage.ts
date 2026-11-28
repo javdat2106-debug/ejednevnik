@@ -70,4 +70,31 @@ export async function clearAll(): Promise<void> {
   } catch {
     /* ignore */
   }
+  clearEmergency();
+}
+
+const EM_KEY = "strategy-diary:emergency";
+
+/** Синхронная аварийная копия при закрытии вкладки (IndexedDB асинхронна и может не успеть). */
+export function saveEmergency(data: unknown): void {
+  try {
+    localStorage.setItem(EM_KEY, JSON.stringify(data));
+  } catch {
+    /* квота — ничего не поделать */
+  }
+}
+export function takeEmergency(): unknown | null {
+  try {
+    const s = localStorage.getItem(EM_KEY);
+    return s ? JSON.parse(s) : null;
+  } catch {
+    return null;
+  }
+}
+export function clearEmergency(): void {
+  try {
+    localStorage.removeItem(EM_KEY);
+  } catch {
+    /* ignore */
+  }
 }

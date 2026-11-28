@@ -1,7 +1,7 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { AppDataSchema, emptyData, type AppData } from "./schema";
-import { loadRaw, saveRaw } from "./storage";
+import { clearEmergency, loadRaw, saveEmergency, saveRaw, takeEmergency } from "./storage";
 
 type Listener = () => void;
 
@@ -35,6 +35,14 @@ class Store {
           if (parsed.success) this.data = parsed.data;
           else console.warn("Сохранённые данные не прошли проверку, используется пустое состояние");
         }
+        const em = takeEmergency();
+        if (em) {
+          const parsedEm = AppDataSchema.safeParse(em);
+          if (parsedEm.success) {
+            this.data = parsedEm.data;
+            this.scheduleSave();
+          } else clearEmergency();
+        }
         this._ready = true;
         this.emit();
       })();
@@ -59,7 +67,7 @@ class Store {
   private scheduleSave() {
     this.dirty = true;
     if (this.timer) clearTimeout(this.timer);
-    this.timer = setTimeout(() => void this.flush(), 300);
+    this.timer = setTimeout(() => void this.flush(), 100);
   }
 
   async flush() {
@@ -68,15 +76,27 @@ class Store {
     if (!this.dirty) return;
     this.dirty = false;
     await saveRaw(this.data);
+    if (!this.dirty) clearEmergency();
+  }
+
+  /** Вызывается при закрытии/скрытии страницы: гарантированно синхронное сохранение. */
+  emergencySave() {
+    if (this.dirty) saveEmergency(this.data);
   }
 }
 
 export const store = new Store();
 
 if (typeof window !== "undefined") {
-  window.addEventListener("pagehide", () => void store.flush());
+  window.addEventListener("pagehide", () => {
+    store.emergencySave();
+    void store.flush();
+  });
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") void store.flush();
+    if (document.visibilityState === "hidden") {
+      store.emergencySave();
+      void store.flush();
+    }
   });
 }
 

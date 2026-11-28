@@ -76,3 +76,14 @@ describe("goals", () => {
     expect(t[0].children[0].children[0].goal.id).toBe("month");
   });
 });
+
+import { blankGoal } from "@/components/goals";
+describe("blankGoal (регрессия: форма новой цели не должна падать на пустом названии)", () => {
+  it("returns an editable goal with empty title and given horizon", () => {
+    const b = blankGoal("month", { parentId: "p" });
+    expect(b.title).toBe("");
+    expect(b.horizon).toBe("month");
+    expect(b.parentId).toBe("p");
+    expect(GoalSchema.safeParse(b).success).toBe(false); // сохранить пустую нельзя
+  });
+});

@@ -154,6 +154,13 @@ h3,
   padding: 0.15rem 0.6rem;
   font-size: 0.85rem;
 }
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+.inp {
+  max-width: 100%;
+}
 .fade-in {
   animation: fade 0.25s ease both;
 }

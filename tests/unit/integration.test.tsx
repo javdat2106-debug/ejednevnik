@@ -132,3 +132,13 @@ describe("Matrix component", () => {
     expect(within(screen.getByTestId("quadrant-B")).getByText("Перетащить")).toBeInTheDocument();
   });
 });
+
+describe("аварийное сохранение при закрытии вкладки", () => {
+  it("восстанавливает правку, не успевшую попасть в IndexedDB", async () => {
+    const a = await fresh();
+    a.actions.addTask({ title: "Не потерять" });
+    a.store.emergencySave(); // pagehide до срабатывания debounce
+    const b = await fresh(); // «новая загрузка», IndexedDB ещё пуст
+    expect(b.store.getSnapshot().tasks.map((t) => t.title)).toEqual(["Не потерять"]);
+  });
+});

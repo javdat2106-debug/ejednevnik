@@ -58,7 +58,7 @@ export function WheelEditor() {
         <div>
           {d.areas.map((a) => (
             <label key={a.id} className="flex items-center gap-2 text-sm mb-2">
-              <span className="w-40 shrink-0">
+              <span className="w-28 sm:w-40 shrink-0">
                 {a.emoji} {a.name}
               </span>
               <input

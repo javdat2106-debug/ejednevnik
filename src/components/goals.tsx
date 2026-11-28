@@ -8,7 +8,8 @@ import { saveGoal } from "@/lib/actions";
 import { Button, Field, Input, Modal, Select, Textarea } from "./ui";
 
 export function blankGoal(horizon: Horizon = "year", extra: Partial<Goal> = {}): Goal {
-  return GoalSchema.parse({ id: uid(), title: "", horizon, createdAt: new Date().toISOString(), ...extra });
+  const base = GoalSchema.parse({ id: uid(), title: "x", horizon, createdAt: new Date().toISOString() });
+  return { ...base, title: "", ...extra };
 }
 
 export function GoalForm({
